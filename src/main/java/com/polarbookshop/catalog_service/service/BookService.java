@@ -39,8 +39,8 @@ public class BookService {
                 .map(existingBook -> {
                     Book bookToUpdate = new Book(
                           existingBook.isbn(),
-                            book.author(),
                             book.title(),
+                            book.author(),
                             book.price());
                     return bookRepository.save(bookToUpdate);
                 })

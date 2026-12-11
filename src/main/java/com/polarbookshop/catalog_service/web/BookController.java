@@ -2,6 +2,7 @@ package com.polarbookshop.catalog_service.web;
 
 import com.polarbookshop.catalog_service.domain.Book;
 import com.polarbookshop.catalog_service.service.BookService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,9 +34,9 @@ public class BookController {
         return bookService.viewBookDetails(isbn);
     }
 
-    @PostMapping("/")
+    @PostMapping()
     @ResponseStatus(HttpStatus.CREATED)
-    public Book addBook(@RequestBody Book book) {
+    public Book addBook(@RequestBody @Valid Book book) {
         return bookService.addBookToCatalog(book);
     }
 
@@ -46,7 +47,7 @@ public class BookController {
     }
 
     @PutMapping("{isbn}")
-    public Book put(@PathVariable String isbn, @RequestBody Book book) {
+    public Book put(@PathVariable String isbn, @RequestBody @Valid Book book) {
         return bookService.editBookDetails(isbn, book);
     }
 
