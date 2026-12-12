@@ -25,7 +25,7 @@ jobs:
           severity-cutoff: high
           acs-report-enable: true
       - name: Upload vulnerability report
-        uses : github/codeql-action/upload-sarif@v2 #sarif format security vulnerability report
+        uses : github/codeql-action/upload-sarif@v3 #sarif format security vulnerability report
         if: success() || failure() # uploads the report even if the previous step fails
         with:
           sarif_file: ${{ steps.scan.outputs.sarif }} # fetcher the report
