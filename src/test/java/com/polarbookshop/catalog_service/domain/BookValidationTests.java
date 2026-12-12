@@ -1,6 +1,5 @@
-package com.polarbookshop.catalog_service;
+package com.polarbookshop.catalog_service.domain;
 
-import com.polarbookshop.catalog_service.domain.Book;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;

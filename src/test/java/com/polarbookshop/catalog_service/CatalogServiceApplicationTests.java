@@ -8,7 +8,13 @@ import org.springframework.boot.webtestclient.autoconfigure.AutoConfigureWebTest
 import org.springframework.test.web.reactive.server.WebTestClient;
 import static org.assertj.core.api.Assertions.assertThat;
 
+// Depending on the application size loading a full application context
+//  with autoconfiguration for all integration tests might be too much
+// Below annotation caches the context, sometimes thats not enough
 @SpringBootTest(
+		/**
+		 * Loads a full Spring Web application context and a Servelet container listening on a random port
+		*/
 		webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
 )
 @AutoConfigureWebTestClient
