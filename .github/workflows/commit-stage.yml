@@ -17,7 +17,7 @@ jobs:
           java-version: 27
           cache: gradle
       - name: Code Vulnerability scanning
-        uses: anchore/scan-action@v3 # scans the codebase for vulnerabilities using grype
+        uses: anchore/scan-action@v7 # scans the codebase for vulnerabilities using grype
         id : scan # an identifier for the following steps
         with:
           path: "${{ github.workspace }}" # the path to the checked out repository
