@@ -1,3 +1,5 @@
+polar:
+  greeting: Welcome to the local book catalog!
 
 server:
   port: 9001
@@ -8,3 +10,26 @@ server:
       max: 50
       min-spare: 5
 
+spring:
+  application:
+    name: catalog-service
+  config:
+    import: "optional:configserver:"
+  cloud:
+    config:
+      uri: http://localhost:8888
+      request-connect-timeout: 5000 # timeout on waiting to connect to the config server
+      request-read-timeout: 5000 # timeout on waiting to read configuration data from the config server
+      fail-fast: true # retry only applies if failfast is true
+      retry:
+        enabled: true
+        max-attempts: 6
+        initial-interval: 1000 # initial retry interval for backoff ms
+        max-interval: 2000 # max retry interfal for backoff
+        multiplier: 1.1 # multiplier to compute the next interval
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh
