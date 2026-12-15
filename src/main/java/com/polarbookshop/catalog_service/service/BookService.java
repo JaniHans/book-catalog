@@ -38,10 +38,13 @@ public class BookService {
         return bookRepository.findByIsbn(isbn)
                 .map(existingBook -> {
                     Book bookToUpdate = new Book(
-                          existingBook.isbn(),
+                            existingBook.id(),
+                            existingBook.isbn(),
                             book.title(),
                             book.author(),
-                            book.price());
+                            book.price(),
+                            existingBook.version()
+                    );
                     return bookRepository.save(bookToUpdate);
                 })
                 .orElseGet(() -> addBookToCatalog(book));

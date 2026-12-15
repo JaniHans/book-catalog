@@ -11,6 +11,13 @@ server:
       min-spare: 5
 
 spring:
+  datasource:
+    username:
+    password:
+    url: jdbc:postgresql://localhost:${port}/${name}
+    hikari:
+      connection-timeout: 2000
+      maximum-pool-size: 5
   application:
     name: catalog-service
   config:
@@ -27,6 +34,7 @@ spring:
         initial-interval: 1000 # initial retry interval for backoff ms
         max-interval: 2000 # max retry interfal for backoff
         multiplier: 1.1 # multiplier to compute the next interval
+
 
 management:
   endpoints:

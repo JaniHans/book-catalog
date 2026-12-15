@@ -19,9 +19,9 @@ public class BookDataLoader {
 
     @EventListener(ApplicationReadyEvent.class) // test data generation triggered when an app startup phase is completed hence the class name
     public void loadBookTestData() {
-        Book book1 = new Book("12234567891", "Northern Lights",
+        Book book1 = Book.of( "12234567891", "Northern Lights",
                 "Lyra Silvester", 9.90);
-        Book book2 = new Book("12234567892", "Polar Journey",
+        Book book2 = Book.of( "12234567892", "Polar Journey",
                 "Iorek Polarson", 12.90);
         bookRepository.save(book1);
         bookRepository.save(book2);
