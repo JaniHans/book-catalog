@@ -6,6 +6,8 @@ import com.polarbookshop.catalog_service.domain.Book;
 import com.polarbookshop.catalog_service.domain.BookRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+
 @Service
 public class BookService {
 
@@ -43,6 +45,8 @@ public class BookService {
                             book.title(),
                             book.author(),
                             book.price(),
+                            existingBook.createdDate(),
+                            existingBook.lastModifiedDate(), // uses the last modified date of the existing book record, spring data will automatically updates if the operation succeeds
                             existingBook.version()
                     );
                     return bookRepository.save(bookToUpdate);
