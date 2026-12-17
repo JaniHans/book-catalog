@@ -45,9 +45,11 @@ public class BookService {
                             book.title(),
                             book.author(),
                             book.price(),
+                            book.publisher(),
                             existingBook.createdDate(),
                             existingBook.lastModifiedDate(), // uses the last modified date of the existing book record, spring data will automatically updates if the operation succeeds
                             existingBook.version()
+
                     );
                     return bookRepository.save(bookToUpdate);
                 })

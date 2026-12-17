@@ -21,7 +21,7 @@ public class BookJsonTests {
 
         Instant now = Instant.now();
 
-        Book book = new Book("1", "1234567890", "Title", "Author", 9.90, now, now, 1);
+        Book book = new Book("1", "1234567890", "Title", "Author", 9.90, "Publisher", now, now, 1);
         var jsonContent = json.write(book);
 
         assertThat(jsonContent).extractingJsonPathStringValue("@.id")
@@ -53,6 +53,7 @@ public class BookJsonTests {
                 "title": "Title",
                 "author": "Author",
                 "price": 9.90,
+                "publisher": "Publisher",
                 "createdDate": "%s",
                 "lastModifiedDate": "%s",
                 "version": 0
@@ -66,6 +67,7 @@ public class BookJsonTests {
                         "Title",
                         "Author",
                         9.90,
+                        "Publisher",
                         Instant.parse(createdDate),
                         Instant.parse(lastModifiedDate),
                         0));

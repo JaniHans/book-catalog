@@ -23,9 +23,9 @@ public class BookDataLoader {
     public void loadBookTestData() {
         bookRepository.deleteAll();
         Book book1 = Book.of( "12234567891", "Northern Lights",
-                "Lyra Silvester", 9.90);
+                "Lyra Silvester", 9.90, "OReily");
         Book book2 = Book.of( "12234567892", "Polar Journey",
-                "Iorek Polarson", 12.90);
+                "Iorek Polarson", 12.90, "Manning");
         bookRepository.saveAll(List.of(book1, book2));
     }
 }
