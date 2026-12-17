@@ -11,9 +11,6 @@ server:
       min-spare: 5
 
 spring:
-  sql:
-    init:
-      mode: always
   datasource:
     username: user
     password: password
@@ -24,7 +21,7 @@ spring:
   application:
     name: catalog-service
   config:
-    import: "optional:configserver:"
+    import: "configserver:"
   cloud:
     config:
       uri: http://localhost:8888
