@@ -6,7 +6,6 @@ import com.polarbookshop.catalog_service.domain.Book;
 import com.polarbookshop.catalog_service.domain.BookRepository;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
 
 @Service
 public class BookService {

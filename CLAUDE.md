@@ -7,6 +7,8 @@ Book PDF (local only, not in the repo): `C:\Users\ThinkpadT580\Desktop\ebooks\Cl
 - Read only the chapter or page range being worked on (max 20 pages per read), not the whole book.
 - Prefer the book's approach over alternative solutions. If something is broken because a later chapter
   hasn't been reached yet, explain the cause and leave the fix to the book unless asked otherwise.
+- Check only official sources and documentation 
+- Offering alternative or updating outdated syntax solutions must reference the current most recent documentation links
 
 ## Working rules
 - Only suggest code changes. Edit files only when explicitly asked to.

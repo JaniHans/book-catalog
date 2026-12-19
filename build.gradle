@@ -1,6 +1,6 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '4.2.0'
+	id 'org.springframework.boot' version '4.2.1'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -20,7 +20,6 @@ repositories {
 ext {
 	set('springCloudVersion', "2026.0.0")
 }
-
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
@@ -56,4 +55,19 @@ tasks.named('test') {
 
 bootRun {
 	systemProperty('spring.profiles.active', 'testdata')
+}
+
+bootBuildImage {
+	imageName = "${project.name}"
+	environment = ["BP_JVM_VERSION" : "27.*"]
+
+	// section to configure the connection with container registyr
+	docker {
+		// auth conf publishign to cotnainer registry values are passed as gradle properties
+		publishRegistry {
+			username = project.findProperty("registryUsername")
+			password = project.findProperty("registryToken")
+			url = project.findProperty("registryUrl")
+		}
+	}
 }
